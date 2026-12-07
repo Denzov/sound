@@ -12,14 +12,14 @@ count = 60           # точек в профиле
 stepsBetween = 28    # шагов между точками: 28 шагов = 1 мм
 samples = 10         # отсчётов в одной точке, с паузой 0.05 с
 
-data_path = "data/"
+data_path = "data-new/"
 filename = sys.argv[1] 
 
 rows = []
 
 try:
-    values = []
     for i in range(count):
+        values = []
         for k in range(samples):
             values.append(j.getAdc())
             time.sleep(0.05)
@@ -27,8 +27,10 @@ try:
 
         j.stepForward(stepsBetween)
         time.sleep(0.2)
-
+    
     np.savetxt(data_path + filename, np.array(rows), fmt=["%d", "%.1f"], header="step adc")
+
+    j.stepBackward(count*stepsBetween)
 
     # настроить двигатель и АЦП
     # для каждой из count точек:
